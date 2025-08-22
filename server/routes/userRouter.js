@@ -7,4 +7,4 @@ router.post("/login", userController.login);
 router.post("/auth", userController.check);
 
 module.exports = router;
-//30.07 - сделать котроллеры для остальных роутов и добавить соответствующие фукнции
+
