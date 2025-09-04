@@ -45,15 +45,10 @@ class UserController {
 	}
 
 	async check(req, res, next) {
-
-		// const query = req.query;
-		// if(!query.id){
-		// 	return next(ApiError.badRequest('Не задан ID'))
-		// }
-		// res.json(query.id);
-
+		const token = generateJwt(req.user.id, req.user.role, req.user.email);
+		return res.json({token});
 	}
 }
 
 module.exports = new UserController();
-//1.02.43
+//Доделать Корзину и Рейтинг!!!
