@@ -5,26 +5,26 @@ export default class DeviceStore {
     constructor() {
 
         this._types = [
-            {id: 1, name: "Холодильники"},
-            {id: 2, name: 'Смартфоны'},
-            {id: 3, name: 'Ноутбуки'},
-            {id: 4, name: 'Телевизоры'},
+            // {id: 1, name: "Холодильники"},
+            // {id: 2, name: 'Смартфоны'},
+            // {id: 3, name: 'Ноутбуки'},
+            // {id: 4, name: 'Телевизоры'},
         ];
 
         this._brands = [
-            {id: 1, name: 'Samsung'},
-            {id: 2, name: 'Apple'},
-            {id: 3, name: 'Whirlpool'},
-            {id: 4, name: 'Xiaomi'},
+            // {id: 1, name: 'Samsung'},
+            // {id: 2, name: 'Apple'},
+            // {id: 3, name: 'Whirlpool'},
+            // {id: 4, name: 'Xiaomi'},
 
         ];
 
         this._devices = [
-            {id: 1, name: '12Pro', price: 100000, rating: 1, img: '...'},
-            {id: 2, name: 'a51', price: 100000, rating: 5, img: '...'},
-            {id: 3, name: 'a515', price: 100000, rating: 6, img: '...'},
-            {id: 4, name: 'notePro', price: 100000, rating: 2, img: '...'},
-            {id: 5, name: 'Atlant', price: 100000, rating: 3, img: '...'},
+            // {id: 1, name: '12Pro', price: 100000, rating: 1, img: '...'},
+            // {id: 2, name: 'a51', price: 100000, rating: 5, img: '...'},
+            // {id: 3, name: 'a515', price: 100000, rating: 6, img: '...'},
+            // {id: 4, name: 'notePro', price: 100000, rating: 2, img: '...'},
+            // {id: 5, name: 'Atlant', price: 100000, rating: 3, img: '...'},
         ];
 
         this._selectedType = {};
@@ -72,3 +72,5 @@ export default class DeviceStore {
         return this._selectedBrand;
     }
 }
+
+//2.19.32

@@ -1,8 +1,6 @@
 import React, {useContext, useState} from 'react';
 import {Button, Dropdown, DropdownMenu, Form, Modal, Row, Col} from "react-bootstrap";
 import {Context} from "../index";
-// import Col from "react-bootstrap/Col";
-// import Row from "react-bootstrap/Row";
 
 
 const CreateDevice = ({show, onHide}) => {

@@ -26,7 +26,7 @@ class UserController {
 		const hashedPassword = await bcrypt.hash(password, 5);
 		const user = await User.create({email, role, password: hashedPassword});
 		const basket = await Basket.create({userId: user.id});
-		const token = generateJwt(user.id, user.role, user.email);
+		const token = generateJwt(user.id, user.email, user.role);
 		return res.json({token});
 	}
 
@@ -45,10 +45,12 @@ class UserController {
 	}
 
 	async check(req, res, next) {
-		const token = generateJwt(req.user.id, req.user.role, req.user.email);
+		const token = generateJwt(req.user.id, req.user.email, req.user.role);
 		return res.json({token});
 	}
 }
 
 module.exports = new UserController();
 //Доделать Корзину и Рейтинг!!!
+
+//2.08.26

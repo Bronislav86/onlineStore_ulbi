@@ -41,7 +41,7 @@ const DevicePage = () => {
                 style={{marginLeft: 0}}>
                 <h1>Характеристики</h1>
                 {description.map(info =>
-                    <Row key={info.id} style={{background: info.id % 2 != 0 ? 'lightgray' : 'transparent', padding: 10}}>
+                    <Row key={info.id} style={{background: info.id % 2 !== 0 ? 'lightgray' : 'transparent', padding: 10}}>
                         {info.title}: {info.description}
                     </Row>
                 )}

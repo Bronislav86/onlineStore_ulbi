@@ -1,12 +1,35 @@
-import React from 'react';
+import React, {useContext, useState} from 'react';
 import {Button, Card, Container, Form, Row} from "react-bootstrap";
-import {NavLink, useLocation} from "react-router-dom";
-import {LOGIN_ROUTE, REGISTRATION_ROUTE} from "../utils/consts";
+import {NavLink, useLocation, useNavigate} from "react-router-dom";
+import {LOGIN_ROUTE, REGISTRATION_ROUTE, SHOP_ROUTE} from "../utils/consts";
+import {login, registration} from "../http/userApi";
+import {observer} from "mobx-react-lite";
+import {Context} from "../index";
 
-const Auth = () => {
+
+const Auth = observer(() => {
+    const {user} = useContext(Context);
     const location = useLocation();
+    const navigate = useNavigate();
     const isLogin = location.pathname === LOGIN_ROUTE;
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
 
+    const click = async () => {
+        try {
+            let date;
+            if (isLogin) {
+                date = await login(email, password);
+            }else {
+                date = await registration(email, password);
+            }
+            user.setUser(date);
+            user.setIsAuth(true);
+            navigate(SHOP_ROUTE);
+        } catch (e) {
+            alert(e.response.data.message);
+        }
+    }
     return (
         <Container
             className="d-flex justify-content-center align-items-center"
@@ -20,10 +43,15 @@ const Auth = () => {
                 <Form.Control
                     className="mt-2"
                     placeholder={'Введите e-mail:'}
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
                 />
                 <Form.Control
                     className="mt-2"
                     placeholder={'Введите Пароль:'}
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    type="password"
                 />
                 <Row className={'d-flex justify-content-between mt-3 p-3'}>
                     {isLogin ?
@@ -36,12 +64,12 @@ const Auth = () => {
 
                         </div>
                     }
-                    <Button variant={'outline-success'}>{isLogin ? 'Войти' : 'Регистрация'}</Button>
+                    <Button onClick={click} variant={'outline-success'}>{isLogin ? 'Войти' : 'Регистрация'}</Button>
                 </Row>
             </Form>
         </Card>
         </Container>
     );
-};
+});
 
 export default Auth;
