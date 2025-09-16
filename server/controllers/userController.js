@@ -7,9 +7,8 @@ const generateJwt = (id, email, role) => {
 	return jwt.sign(
 		{ id, email, role },
 		process.env.SECRET_KEY,
-		{
-			expiresIn: '24h'
-		});
+		{expiresIn: '24h'}
+	);
 }
 
 class UserController {
@@ -19,12 +18,12 @@ class UserController {
 		if (!email || !password) {
 			return next(ApiError.badRequest('Некорректный email или пароль'));
 		}
-		const condidate = await User.findOne({where: {email}});
-		if (condidate) {
+		const candidate = await User.findOne({where: {email}});
+		if (candidate) {
 			return next(ApiError.badRequest('Пользователь с таким email уже существует'));
 		}
 		const hashedPassword = await bcrypt.hash(password, 5);
-		const user = await User.create({email, role, password: hashedPassword});
+		const user = await User.create({email, password: hashedPassword, role});
 		const basket = await Basket.create({userId: user.id});
 		const token = generateJwt(user.id, user.email, user.role);
 		return res.json({token});
@@ -40,7 +39,7 @@ class UserController {
 		if (!comparePassword) {
 			return next(ApiError.internal('Пароль неверный'));
 		}
-		const token = generateJwt(user.id);
+		const token = generateJwt(user.id, user.email, user.role);
 		return res.json({token});
 	}
 

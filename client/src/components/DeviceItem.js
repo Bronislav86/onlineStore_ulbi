@@ -11,7 +11,7 @@ const DeviceItem = ({device}) => {
     return (
         <Col md={3} onClick={() => history(DEVICE_ROUTE + '/' + device.id)}>
             <Card className={'mt-3'} style={{width: 150, cursor: 'pointer'}} border={'light'}>
-                <Image width={150} height={150} src={device.img}/>
+                <Image width={150} height={150} src={process.env.REACT_APP_API_URL + device.img}/>
                 <div className={'text-black-50 d-flex justify-content-between align-items-center mt-1'}>
                     <div>Samsung...</div>
                     <div className={'d-flex align-items-center'}>

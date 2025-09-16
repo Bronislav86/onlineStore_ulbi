@@ -72,5 +72,3 @@ export default class DeviceStore {
         return this._selectedBrand;
     }
 }
-
-//2.19.32

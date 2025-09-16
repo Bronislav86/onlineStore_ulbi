@@ -1,22 +1,31 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {Container, Row, Image, Card, Button} from "react-bootstrap";
 import Col from "react-bootstrap/Col";
 import bigStar from "../assets/bigStar.png";
+import {useParams} from "react-router-dom";
+import {fetchOneDevice} from "../http/deviceApi";
 
 const DevicePage = () => {
-    const device = {id: 1, name: '12Pro', price: 100000, rating: 1, img: '...'};
-    const description = [
-        {id:1, title: 'Оперативная память', description: '5 Гб'},
-        {id:2, title: 'Камера', description: '12 Мп'},
-        {id:3, title: 'Процессор', description: 'Пентиум 3'},
-        {id:4, title: 'Кол-во ядер', description: '8'},
-        {id:5, title: 'Аккумулятор', description: '4000 mAh'},
-    ];
+    // const device = {id: 1, name: '12Pro', price: 100000, rating: 1, img: '...'};
+    // const description = [
+    //     {id:1, title: 'Оперативная память', description: '5 Гб'},
+    //     {id:2, title: 'Камера', description: '12 Мп'},
+    //     {id:3, title: 'Процессор', description: 'Пентиум 3'},
+    //     {id:4, title: 'Кол-во ядер', description: '8'},
+    //     {id:5, title: 'Аккумулятор', description: '4000 mAh'},
+    // ];
+
+    const [device, setDevice] = useState({info: []});
+    const {id} = useParams();
+
+    useEffect(() => {
+        fetchOneDevice(id).then(data => setDevice(data));
+    },[])
     return (
         <Container>
             <Row>
                 <Col md={4} className="mt-3">
-                    <Image width={300} height={300} src={device.img} />
+                    <Image width={300} height={300} src={process.env.REACT_APP_API_URL + device.img} />
                 </Col>
                 <Col md={4}>
                     <Row className="d-flex flex-column align-items-center">
@@ -40,7 +49,7 @@ const DevicePage = () => {
                 className="d-flex flex-column mt-4"
                 style={{marginLeft: 0}}>
                 <h1>Характеристики</h1>
-                {description.map(info =>
+                {device.info.map(info =>
                     <Row key={info.id} style={{background: info.id % 2 !== 0 ? 'lightgray' : 'transparent', padding: 10}}>
                         {info.title}: {info.description}
                     </Row>
