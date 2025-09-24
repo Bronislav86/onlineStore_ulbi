@@ -5,13 +5,15 @@ const path = require('path');
 
 class DeviceController {
 
-    async create(req, res) {
+    async create(req, res, next) {
 
         try{
             let {name, price, brandId, typeId, info} = req.body;
             const {img} = req.files;
             const fileName = uuid.v4() + ".jpg";
-            img.mv(path.resolve(__dirname, '..', 'static', fileName));
+            await img.mv(path.resolve(__dirname, '..', 'static', fileName));
+
+            const device = await Device.create({name, price, brandId, typeId, img: fileName});
 
             if(info){
                 info = JSON.parse(info);
@@ -23,10 +25,9 @@ class DeviceController {
                     }));
             }
 
-            const device = await Device.create({name, price, brandId, typeId, img: fileName});
-
             return res.json(device);
         } catch(e) {
+            console.log('Ошибка в  create() deviceController', e);
             next(ApiError.badRequest(e.message));
         }
 

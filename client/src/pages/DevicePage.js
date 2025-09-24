@@ -1,9 +1,10 @@
-import React, {useEffect, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {Container, Row, Image, Card, Button} from "react-bootstrap";
 import Col from "react-bootstrap/Col";
 import bigStar from "../assets/bigStar.png";
 import {useParams} from "react-router-dom";
 import {fetchOneDevice} from "../http/deviceApi";
+import {Context} from "../index";
 
 const DevicePage = () => {
     // const device = {id: 1, name: '12Pro', price: 100000, rating: 1, img: '...'};
@@ -17,10 +18,13 @@ const DevicePage = () => {
 
     const [device, setDevice] = useState({info: []});
     const {id} = useParams();
+    const devices = useContext(Context);
+    const brand = devices.device.brands.find(b => b.id === device.brandId)
 
     useEffect(() => {
         fetchOneDevice(id).then(data => setDevice(data));
     },[])
+
     return (
         <Container>
             <Row>
@@ -29,7 +33,9 @@ const DevicePage = () => {
                 </Col>
                 <Col md={4}>
                     <Row className="d-flex flex-column align-items-center">
-                        <h2 className={'text-center'}>{device.name}</h2>
+                        {
+                            <h2 className={'text-center'}>{brand ? brand.name + ' ' + device.name : device.name}</h2>
+                        }
                         <div style={{background: `url(${bigStar}) no-repeat center center`, width:270, height:270, backgroundSize:'cover', fontSize:64}}
                              className={'d-flex justify-content-center align-items-center'}>
                             {device.rating}

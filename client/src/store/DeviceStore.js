@@ -4,31 +4,14 @@ export default class DeviceStore {
 
     constructor() {
 
-        this._types = [
-            // {id: 1, name: "Холодильники"},
-            // {id: 2, name: 'Смартфоны'},
-            // {id: 3, name: 'Ноутбуки'},
-            // {id: 4, name: 'Телевизоры'},
-        ];
-
-        this._brands = [
-            // {id: 1, name: 'Samsung'},
-            // {id: 2, name: 'Apple'},
-            // {id: 3, name: 'Whirlpool'},
-            // {id: 4, name: 'Xiaomi'},
-
-        ];
-
-        this._devices = [
-            // {id: 1, name: '12Pro', price: 100000, rating: 1, img: '...'},
-            // {id: 2, name: 'a51', price: 100000, rating: 5, img: '...'},
-            // {id: 3, name: 'a515', price: 100000, rating: 6, img: '...'},
-            // {id: 4, name: 'notePro', price: 100000, rating: 2, img: '...'},
-            // {id: 5, name: 'Atlant', price: 100000, rating: 3, img: '...'},
-        ];
-
+        this._types = [];
+        this._brands = [];
+        this._devices = [];
         this._selectedType = {};
         this._selectedBrand = {};
+        this._page = 1;
+        this._totalCount = 0;
+        this._limit = 3;
         makeAutoObservable(this);
     }
 
@@ -45,11 +28,25 @@ export default class DeviceStore {
     }
 
     setSelectedType(type) {
+        this.setPage(1);
         this._selectedType = type;
     }
 
     setSelectedBrand(brand) {
+        this.setPage(1);
         this._selectedBrand = brand;
+    }
+
+    setPage(page) {
+        this._page = page;
+    }
+
+    setTotalCount(totalCount) {
+        this._totalCount = totalCount;
+    }
+
+    setLimit(limit) {
+        this._limit = limit;
     }
 
     get types() {
@@ -70,5 +67,17 @@ export default class DeviceStore {
 
     get selectedBrand() {
         return this._selectedBrand;
+    }
+
+    get page() {
+        return this._page;
+    }
+
+    get totalCount() {
+        return this._totalCount;
+    }
+
+    get limit() {
+        return this._limit;
     }
 }

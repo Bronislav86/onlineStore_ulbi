@@ -1,7 +1,16 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Button, Form, Modal} from "react-bootstrap";
+import {createBrand} from "../http/deviceApi";
 
 const CreateBrand = ({show, onHide}) => {
+
+    const [value, setValue] = useState('');
+
+    const addBrand = () =>{
+        createBrand({name: value}).then(value=>setValue(''))
+        onHide();
+    }
+
     return (
         <Modal
             show={show}
@@ -17,12 +26,14 @@ const CreateBrand = ({show, onHide}) => {
             <Modal.Body>
                 <Form>
                     <Form.Control
+                        value={value}
+                        onChange={e => setValue(e.target.value)}
                         placeholder={'Введите название брэнда'}/>
                 </Form>
             </Modal.Body>
             <Modal.Footer>
                 <Button variant={'outline-danger'} onClick={onHide}>Закрыть</Button>
-                <Button variant={'outline-success'} onClick={onHide}>Добавить</Button>
+                <Button variant={'outline-success'} onClick={addBrand}>Добавить</Button>
             </Modal.Footer>
         </Modal>
     );
@@ -30,4 +41,3 @@ const CreateBrand = ({show, onHide}) => {
 
 export default CreateBrand;
 
-//2.23.00
